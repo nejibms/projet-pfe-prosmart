@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Manrope', sans-serif;
+}
+
+h1, h2, h3, .font-syne {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background: #09090B;
+  color: #E4E4E7;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #111113; }
+::-webkit-scrollbar-thumb { background: #3F3F46; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #52525B; }
+
+@keyframes pulse-ai {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.ai-pulse { animation: pulse-ai 2s infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float { animation: float 3.5s ease-in-out infinite; }
+
+.bg-grid {
+  background-image: linear-gradient(rgba(167,139,250,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167,139,250,0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.glow { box-shadow: 0 0 40px rgba(124,58,237,0.1); }
+.glow-sm { box-shadow: 0 0 20px rgba(124,58,237,0.15); }
+.glow-green { box-shadow: 0 0 30px rgba(124,58,237,0.35); }
+
+.glass {
+  background: rgba(17,17,19,0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(167,139,250,0.08);
+}

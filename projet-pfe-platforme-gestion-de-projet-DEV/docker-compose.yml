@@ -1,0 +1,49 @@
+version: '3.9'
+
+services:
+  backend:
+    build: ./backend
+    container_name: prosmart-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - NODE_ENV=production
+      - AI_SERVICE_URL=http://ai_service:8001
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      - ai_service
+    restart: unless-stopped
+    networks:
+      - prosmart-net
+
+  frontend:
+    build: ./frontend
+    container_name: prosmart-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - prosmart-net
+
+  ai_service:
+    build: ./ai_service
+    container_name: prosmart-ai
+    ports:
+      - "8001:8001"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+    restart: unless-stopped
+    networks:
+      - prosmart-net
+
+volumes:
+  uploads_data:
+
+networks:
+  prosmart-net:
+    driver: bridge
